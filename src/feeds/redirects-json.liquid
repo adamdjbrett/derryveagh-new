@@ -1,0 +1,4 @@
+---
+permalink: /redirects.json
+---
+{ {%- for redirect in collections.redirects %}{{ redirect.from | json }}:{{ redirect.to | absolute: site | json }}{% unless forloop.last %},{% endunless %}{% endfor -%} }

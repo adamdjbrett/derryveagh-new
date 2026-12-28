@@ -1,0 +1,6 @@
+{%- assign previous = collections.blog | getPreviousCollectionItem: page -%}
+{%- assign next = collections.blog | getNextCollectionItem: page -%}
+<nav class="pagination" aria-label="Posts" data-pagefind-ignore>
+  <a {% if previous %}href="{{ previous.url }}" title="{{ previous.data.title | markdownify | text | escape }}" class="pagination--pager"{% else %}class="pagination--pager disabled" role="link" aria-disabled="true"{% endif %}>Previous</a>
+  <a {% if next %}href="{{ next.url }}" title="{{ next.data.title | markdownify | text | escape }}" class="pagination--pager"{% else %}class="pagination--pager disabled" role="link" aria-disabled="true"{% endif %}>Next</a>
+</nav>

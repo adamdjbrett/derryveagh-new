@@ -1,0 +1,50 @@
+---
+layout: default
+---
+{%- assign entry = collections.all | where: "url", page.url | first -%}
+{%- assign record = entry | record: site, authors -%}
+{% include hero %}
+{% include breadcrumbs %}
+<div id="main" role="main">
+  {% include sidebar %}
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    {% include entry-meta %}
+    <div class="page__inner-wrap" data-pagefind-body>
+      {% unless header.overlay_image %}
+        <header>
+          <h1 id="page-title" class="page__title" itemprop="headline">{{ title | markdownify }}</h1>
+          {% if read_time %}<p class="page__meta">{% icon "far fa-clock" %} {% include read-time html=content %}</p>{% endif %}
+        </header>
+      {% endunless %}
+      {% include byline %}
+      <section class="page__content e-content" itemprop="text">
+        {% if toc %}
+          <aside class="sidebar__right">
+            <nav class="toc" aria-label="On this page">
+              <header><div class="nav__title">{% assign toc_class = toc_icon | default: "file-alt" | prepend: "fas fa-" %}{% icon toc_class %} {{ toc_label | default: "On this page" }}</div></header>
+              {{ content | toc }}
+            </nav>
+          </aside>
+        {% endif %}
+        {% assign contents = content | toc | replace: ' class="toc__menu"', "" %}{{ content | replace: "<!--toc-->", contents }}
+      </section>
+      <footer class="page__meta" data-pagefind-ignore>
+        {% include terms key="tags" label="Tags:" icon="fas fa-fw fa-tags" values=tags %}
+        {% include terms key="categories" label="Categories:" icon="fas fa-fw fa-folder-open" values=categories %}
+        {% if record.modified %}<p class="page__date"><strong>{% icon "fas fa-fw fa-calendar-alt" %} Updated:</strong> <time datetime="{{ record.modified }}">{{ record.modified | long_date }}</time></p>{% endif %}
+        {% if record.post or date %}<p class="page__date"><strong>{% icon "fas fa-fw fa-calendar-alt" %} {{ site.date_label | default: "Updated:" }}</strong> <time datetime="{{ page.date | iso }}">{{ page.date | long_date }}</time></p>{% endif %}
+      </footer>
+      {% if share %}{% include share %}{% endif %}
+      {% if record.post %}{% include post-pagination %}{% endif %}
+    </div>
+  </article>
+  {% if related %}
+    <div class="page__related">
+      <h2 class="page__related-title">You may also enjoy</h2>
+      <div class="grid__wrapper">
+        {% assign others = collections.blog | without: page.url | reverse %}
+        {% for post in others limit: 4 %}{% include archive-single type="grid" %}{% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</div>

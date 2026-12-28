@@ -1,0 +1,12 @@
+---
+layout: default
+---
+{% include hero %}
+{% include breadcrumbs %}
+<div id="main" role="main">
+  {% include sidebar %}
+  <div class="archive">
+    {% unless header.overlay_image %}<h1 id="page-title" class="page__title">{{ title }}</h1>{% endunless %}
+    {{ content }}
+  </div>
+</div>

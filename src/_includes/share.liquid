@@ -1,0 +1,7 @@
+{%- assign link = record.url | url_encode -%}
+<section class="page__share" data-pagefind-ignore>
+  <h2 class="page__share-title">Share on</h2>
+  <a href="https://twitter.com/intent/tweet?via={{ site.twitter }}&amp;text={{ title | url_encode }}%20{{ link }}" class="btn btn--twitter" title="Share on Twitter">{% icon "fab fa-fw fa-twitter" %}<span> Twitter</span></a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u={{ link }}" class="btn btn--facebook" title="Share on Facebook">{% icon "fab fa-fw fa-facebook" %}<span> Facebook</span></a>
+  <a href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{ link }}" class="btn btn--linkedin" title="Share on LinkedIn">{% icon "fab fa-fw fa-linkedin" %}<span> LinkedIn</span></a>
+</section>

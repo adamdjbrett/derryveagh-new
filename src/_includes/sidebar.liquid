@@ -1,0 +1,20 @@
+{% if author_profile or sidebar %}
+  <div class="sidebar sticky">
+    {% if author_profile %}{% include author-profile %}{% endif %}
+    {% if sidebar.nav %}
+      <nav class="nav__list" aria-label="Section">
+        {% if sidebar.title %}<h3 class="nav__title" style="padding-left: 0">{{ sidebar.title }}</h3>{% endif %}
+        <input id="ac-toc" name="accordion-toc" type="checkbox">
+        <label for="ac-toc">Toggle menu</label>
+        <ul class="nav__items">
+          {% for nav in navigation[sidebar.nav] %}
+            <li>
+              {% if nav.url %}<a href="{{ nav.url }}"><span class="nav__sub-title">{{ nav.title }}</span></a>{% else %}<span class="nav__sub-title">{{ nav.title }}</span>{% endif %}
+              {% if nav.children %}<ul>{% for child in nav.children %}<li><a href="{{ child.url }}"{% if child.url == page.url %} class="active"{% endif %}>{{ child.title }}</a></li>{% endfor %}</ul>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    {% endif %}
+  </div>
+{% endif %}

@@ -1,0 +1,10 @@
+---
+permalink: /twtxt.txt
+---
+# {{ site.title }}
+# url = {{ site.url }}/twtxt.txt
+{% assign posts = collections.blog | reverse -%}
+{% for post in posts limit: 10 -%}
+{% assign entry = post | record: site, authors -%}
+{{ post.date | iso }}	{{ entry.title }} {{ entry.url }}
+{% endfor -%}

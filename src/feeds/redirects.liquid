@@ -1,0 +1,5 @@
+---
+layout: redirect
+pagination: { data: collections.redirects, size: 1, alias: redirect }
+permalink: "{{ redirect.from }}{% assign end = redirect.from | slice: -1 %}{% assign file = redirect.from | split: '/' | last %}{% if end == '/' %}index.html{% else %}{% unless file contains '.' %}.html{% endunless %}{% endif %}"
+---

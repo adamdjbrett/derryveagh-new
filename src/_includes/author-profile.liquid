@@ -1,0 +1,18 @@
+{%- assign person = authors[author] -%}
+{%- if author and person == nil -%}{%- assign name = author -%}{%- else -%}{%- assign person = person | default: site.author -%}{%- assign name = person.name -%}{%- endif -%}
+<div itemscope itemtype="https://schema.org/Person">
+  {% if person.avatar %}<div class="author__avatar"><img src="{{ person.avatar }}" alt="{{ name }}" itemprop="image"></div>{% endif %}
+  <div class="author__content">
+    <h3 class="author__name" itemprop="name">{{ name }}</h3>
+    {% if person.bio %}<div class="author__bio" itemprop="description"><p>{{ person.bio | markdownify }}</p></div>{% endif %}
+  </div>
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse" type="button" aria-expanded="false">Follow</button>
+    <ul class="author__urls social-icons">
+      {% if person.location %}<li itemprop="homeLocation" itemscope itemtype="https://schema.org/Place">{% icon "fas fa-fw fa-map-marker-alt" %} <span itemprop="name">{{ person.location }}</span></li>{% endif %}
+      {% for link in person.links %}<li><a href="{{ link.url }}" rel="nofollow noopener noreferrer">{% icon link.icon %}<span class="label">{{ link.label }}</span></a></li>{% endfor %}
+      {% if person.uri %}<li><a href="{{ person.uri }}" itemprop="url">{% icon "fas fa-fw fa-link" %}<span class="label">Website</span></a></li>{% endif %}
+      {% if person.email %}<li><!--email_off--><a href="mailto:{{ person.email }}"><meta itemprop="email" content="{{ person.email }}">{% icon "fas fa-fw fa-envelope-square" %}<span class="label">Email</span></a><!--/email_off--></li>{% endif %}
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,5 @@
+---
+pagination: { data: collections.blog, size: 1, alias: post }
+permalink: "{{ post.url }}{% if post.url contains '/' %}{% assign end = post.url | slice: -1 %}{% if end != '/' %}/{% endif %}{% endif %}metadata.json"
+---
+{{ post | record: site, authors | graph: site, project | json }}

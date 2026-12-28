@@ -1,0 +1,33 @@
+title: "DERRYVEAGH EVICTIONS"
+subtitle: "THEN & NOW"
+description: "A digital humanities project on the April 1861 Derryveagh evictions in County Donegal, Ireland, and their transatlantic aftermath."
+url: https://derryveagh.com
+locale: en-US
+logo: /images/celtic-knot-insquare-39crossings-88x88-web.svg
+teaser: /images/derryveagh-teaser.webp
+og_image: /images/derryveagh-teaser.webp
+theme_color: "#ffffff"
+analytics: G-SJJ2CMLBRC
+rel_me: https://proven.lol/f940da
+twitter: indigenousVI
+bing_verification: "D927D4DCA9938C1F2F92C3D5D6AC8BDF"
+yandex_verification: "2d33b950ee123fad"
+author:
+  name: "Robert Spiegelman"
+  uri: https://sullivanclinton.com/bio/
+  avatar: /images/robert-spiegelman-250x250.webp
+  bio: "Bob Spiegelman has been a freelance author and film producer, screenwriter, project-developer, multimedia advisor, research director and story consultant on a growing array of film, museum and multimedia projects."
+  location: "New York City"
+  email: "bob@sullivanclinton.com"
+  links:
+    - { label: "Bio", icon: "fas fa-fw fa-link", url: "https://sullivanclinton.com/bio/" }
+    - { label: "Website", icon: "fas fa-fw fa-link", url: "https://thenandnow.us/" }
+footer_links:
+  - { label: "Twitter", icon: "fab fa-fw fa-twitter-square", url: "https://twitter.com/indigenousVI" }
+  - { label: "Instagram", icon: "fab fa-fw fa-instagram", url: "https://www.instagram.com/indigenousvalues/" }
+  - { label: "Facebook", icon: "fab fa-fw fa-facebook-square", url: "https://facebook.com/indigenousvalues" }
+  - { label: "YouTube", icon: "fab fa-fw fa-youtube-square", url: "https://youtube.com/c/IndigenousValuesInitiative" }
+short_name: "Derryveagh"
+background_color: "#292212"
+indexnow_key: "97ecf1bdedec9aef83525cfe186f9832"
+keywords: [Derryveagh evictions, John George Adair, County Donegal, Ireland, dispossession, eviction, digital humanities]

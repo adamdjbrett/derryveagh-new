@@ -1,0 +1,17 @@
+{%- assign type = include.type | default: "list" -%}
+{%- assign meta = post | record: site, authors -%}
+{%- assign teaser = post.data.header.teaser | default: site.teaser -%}
+<div class="{{ type }}__item">
+  <article class="archive__item{% if meta.post %} h-entry{% endif %}" itemscope itemtype="https://schema.org/CreativeWork">
+    {% if type == "grid" and teaser %}<div class="archive__item-teaser"><img src="{{ teaser }}" alt=""></div>{% endif %}
+    {% if site.card_dates and meta.post %}<span>{{ post.date | long_date }}</span>{% endif %}
+    <h2 class="archive__item-title p-name" itemprop="headline"><a href="{{ post.url }}" class="u-url" rel="permalink">{{ post.data.title | markdownify }}</a></h2>
+    {% if meta.post %}
+      {% if meta.author %}<span class="visually-hidden p-author h-card h-author" itemprop="author" itemscope itemtype="https://schema.org/{{ meta.author.type }}"><span class="p-name" itemprop="name">{{ meta.author.name | escape }}</span>{% if meta.author.url %}<link class="u-url" itemprop="url" href="{{ meta.author.url }}">{% endif %}</span>{% endif %}
+      <meta class="dt-published" itemprop="datePublished" content="{{ post.date | iso }}">
+    {% endif %}
+    {% if post.data.read_time %}<p class="page__meta">{% icon "far fa-clock" %} {% include read-time html=post.content %}</p>{% endif %}
+    {% assign summary = post | excerpt | markdownify | text %}
+    {% if summary != "" %}<p class="archive__item-excerpt p-summary" itemprop="description">{{ summary | truncate: 160 | escape }}</p>{% endif %}
+  </article>
+</div>

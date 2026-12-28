@@ -1,0 +1,24 @@
+---
+permalink: /feed.rss
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>{{ site.title | escape }}</title>
+    <link>{{ site.url }}/</link>
+    <description>{{ site.description | escape }}</description>
+    <atom:link href="{{ site.url }}/feed.rss" rel="self" type="application/rss+xml"/>
+    {%- assign posts = collections.blog | reverse -%}
+    {%- for post in posts limit: 10 %}
+    {%- assign entry = post | record: site, authors %}
+    <item xml:base="{{ entry.url }}">
+      <title>{{ entry.title | escape }}</title>
+      <link>{{ entry.url }}</link>
+      <guid isPermaLink="true">{{ entry.url }}</guid>
+      <pubDate>{{ post.date | rfc822 }}</pubDate>
+      {% if entry.author %}<dc:creator>{{ entry.author.name | escape }}</dc:creator>{% endif %}
+      <description>{{ post.content | absolute_urls: site | escape }}</description>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

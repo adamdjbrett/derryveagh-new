@@ -1,0 +1,18 @@
+{%- assign last = pagination.hrefs.size -%}
+{%- assign current = pagination.pageNumber | plus: 1 -%}
+{% if last > 1 %}
+<nav class="pagination" aria-label="Pages">
+  <ul>
+    <li><a {% if pagination.href.previous %}href="{{ pagination.href.previous }}"{% else %}class="disabled" role="link" aria-disabled="true"{% endif %}>Previous</a></li>
+    {% for href in pagination.hrefs %}
+      {% assign distance = forloop.index | minus: current | abs %}
+      {% if forloop.first or forloop.last or distance <= 2 %}
+        <li><a {% if distance == 0 %}class="disabled current" aria-current="page"{% else %}href="{{ href }}"{% endif %}>{{ forloop.index }}</a></li>
+      {% elsif distance == 3 %}
+        <li><a class="disabled">&hellip;</a></li>
+      {% endif %}
+    {% endfor %}
+    <li><a {% if pagination.href.next %}href="{{ pagination.href.next }}"{% else %}class="disabled" role="link" aria-disabled="true"{% endif %}>Next</a></li>
+  </ul>
+</nav>
+{% endif %}

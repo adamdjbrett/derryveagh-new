@@ -1,0 +1,18 @@
+---
+permalink: /manifest.json
+---
+{
+  "name": {{ site.title | json }},
+  "short_name": {{ site.short_name | json }},
+  "description": {{ site.description | json }},
+  "id": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": {{ site.background_color | json }},
+  "theme_color": {{ site.theme_color | json }},
+  "icons": [
+    { "src": "/images/favicon/android-icon-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{%- assign entry = collections.all | where: "url", page.url | first -%}
+{%- assign record = entry | record: site, authors -%}
+{% include hero %}
+<div id="main" role="main">
+  <article class="splash h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    {% include entry-meta %}
+    {% include byline %}
+    <section class="page__content e-content" itemprop="text">
+      {{ content }}
+    </section>
+  </article>
+  <h2 class="archive__subtitle">Recent posts</h2>
+  <div class="entries-list">
+    {% for post in posts %}{% include archive-single %}{% endfor %}
+  </div>
+  {% include paginator %}
+</div>

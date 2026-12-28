@@ -1,0 +1,1 @@
+{%- if include.author %}<span class="p-author h-card h-author">{% if include.author.url %}<a class="p-name u-url" href="{{ include.author.url }}" rel="author">{{ include.author.name | escape }}</a>{% else %}<span class="p-name">{{ include.author.name | escape }}</span>{% endif %}</span>{% else %}Uncredited{% endif -%}

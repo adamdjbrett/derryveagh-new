@@ -1,0 +1,6 @@
+{% assign names = include.values | terms %}
+{% if names.size > 0 %}
+  <p class="page__taxonomy"><strong>{% icon include.icon %} {{ include.label }} </strong><span itemprop="keywords">
+    {% for name in names %}<a href="/{{ include.key }}/#{{ name | slug }}" class="page__taxonomy-item" rel="tag">{{ name }}</a>{% unless forloop.last %}<span class="sep">, </span>{% endunless %}{% endfor %}
+  </span></p>
+{% endif %}

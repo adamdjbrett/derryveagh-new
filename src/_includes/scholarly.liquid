@@ -1,0 +1,22 @@
+<link rel="cite-as" href="{{ record.url }}">
+{% if record.author.url %}<link rel="author" href="{{ record.author.url }}">{% endif %}
+{% if record.post %}<link rel="type" href="https://schema.org/BlogPosting">
+<link rel="describedby" type="application/ld+json" href="{{ page.url }}{% assign end = page.url | slice: -1 %}{% unless end == "/" %}/{% endunless %}metadata.json">
+{% elsif page.url == "/" %}<link rel="describedby" type="application/ld+json" href="/metadata.json">{% endif %}
+<meta property="zotero:itemType" content="{% if record.post %}blogPost{% else %}webpage{% endif %}">
+<meta name="citation_title" content="{{ record.title | escape }}">
+{% if record.author %}<meta name="citation_author" content="{{ record.author.name | escape }}">{% endif %}
+<meta name="citation_language" content="{{ site.locale }}">
+<meta name="citation_public_url" content="{{ record.url }}">
+<meta name="citation_fulltext_html_url" content="{{ record.url }}">
+{% if record.published %}<meta name="citation_publication_date" content="{{ record.published }}">{% endif %}
+<meta name="DC.title" property="dc:title" content="{{ record.title | escape }}">
+{% if record.author %}<meta name="DC.creator" property="dc:creator" content="{{ record.author.name | escape }}">{% endif %}
+<meta name="DC.identifier" property="dc:identifier" content="{{ record.url }}">
+<meta name="DC.language" property="dc:language" content="{{ site.locale }}">
+<meta name="DC.type" property="dc:type" content="Text">
+<meta name="DCTERMS.isPartOf" content="{{ site.title | escape }}">
+{% if record.description != "" %}<meta name="DCTERMS.abstract" property="dcterms:abstract" content="{{ record.description | escape }}">{% endif %}
+{% if record.published %}<meta name="DC.date" property="dc:date" content="{{ record.published }}">{% endif %}
+{% if record.modified %}<meta name="DCTERMS.modified" content="{{ record.modified }}">{% endif %}
+<script type="application/ld+json">{{ record | graph: site, project | json }}</script>

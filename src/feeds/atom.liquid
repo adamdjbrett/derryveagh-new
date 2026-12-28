@@ -1,0 +1,29 @@
+---
+permalink: /feed.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.locale }}">
+  <generator uri="https://www.11ty.dev/">Eleventy</generator>
+  <link href="{{ site.url }}/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="{{ site.url }}/" rel="alternate" type="text/html"/>
+  <updated>{{ collections.blog.last.date | iso }}</updated>
+  <id>{{ site.url }}/feed.xml</id>
+  <title>{{ site.title | escape }}</title>
+  <subtitle>{{ site.description | escape }}</subtitle>
+  <author><name>{{ site.author.name }}</name><uri>{{ site.author.uri | default: site.author.url }}</uri></author>
+  {%- assign posts = collections.blog | reverse -%}
+  {%- for post in posts limit: 10 %}
+  {%- assign entry = post | record: site, authors %}
+  <entry>
+    <title>{{ entry.title | escape }}</title>
+    <link href="{{ entry.url }}" rel="alternate" type="text/html"/>
+    <published>{{ post.date | iso }}</published>
+    <updated>{{ entry.modified | default: post.date | iso }}</updated>
+    <id>{{ post.data.atom_id | default: post.url | absolute: site | atom_id }}</id>
+    <content type="html" xml:base="{{ entry.url }}">{{ post.content | absolute_urls: site | escape }}</content>
+    {% if entry.author %}<author><name>{{ entry.author.name | escape }}</name>{% if entry.author.url %}<uri>{{ entry.author.url }}</uri>{% endif %}</author>{% endif %}
+    {% assign names = post.data.categories | terms %}{% for name in names %}<category term="{{ name | escape }}"/>{% endfor %}
+    <summary type="html">{{ entry.description | escape }}</summary>
+  </entry>
+  {%- endfor %}
+</feed>

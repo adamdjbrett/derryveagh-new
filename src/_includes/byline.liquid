@@ -1,0 +1,2 @@
+{% if record.author.own %}<span class="p-author h-card h-author" itemprop="author" itemscope itemtype="https://schema.org/{{ record.author.type }}" hidden><span class="p-name" itemprop="name">{{ record.author.name }}</span><link class="u-url" itemprop="url" href="{{ record.author.url }}"></span>
+{% else %}<p class="page__meta">{% include person author=record.author %}</p>{% endif %}

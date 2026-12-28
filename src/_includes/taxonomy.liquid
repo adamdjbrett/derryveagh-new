@@ -1,0 +1,14 @@
+<ul class="taxonomy__index">
+  {% for group in include.groups %}
+    <li><a href="#{{ group.name | slug }}"><strong>{{ group.name }}</strong> <span class="taxonomy__count">{{ group.items.size }}</span></a></li>
+  {% endfor %}
+</ul>
+{% for group in include.groups %}
+  <section id="{{ group.name | slug }}" class="taxonomy__section">
+    <h2 class="archive__subtitle">{{ group.name }}</h2>
+    <div class="entries-list">
+      {% for post in group.items %}{% include archive-single %}{% endfor %}
+    </div>
+    <a href="#page-title" class="back-to-top">Back to top &uarr;</a>
+  </section>
+{% endfor %}

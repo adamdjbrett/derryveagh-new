@@ -1,0 +1,13 @@
+<p class="project-links">The <em><a href="https://thenandnow.us/">Then and Now</a></em> project examines three case studies of dispossession: the
+  <em><a href="https://sullivanclinton.com/">Sullivan-Clinton Campaign</a></em>,
+  <em><a href="https://derryveagh.com/">Derryveagh Evictions</a></em>, and
+  <em><a href="https://stakedplains.com/">Staked Plains</a></em>. This project is supported by the
+  <em><a href="https://indigenousvalues.org/">Indigenous Values Initiative</a></em>.</p>
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    <li><strong>Follow:</strong></li>
+    {% for link in site.footer_links %}<li><a href="{{ link.url }}" rel="nofollow noopener noreferrer">{% icon link.icon %} {{ link.label }}</a></li>
+    {% endfor %}<li><a href="/feed.xml">{% icon "fas fa-fw fa-rss-square" %} Feed</a></li>
+  </ul>
+</div>
+<div class="page__footer-copyright">&copy; {{ "now" | date: "%Y" }} <span class="h-card h-author"><a class="p-name u-url" href="{{ site.author.uri | default: site.author.url }}">{{ site.author.name }}</a></span>. Powered by <a href="https://www.11ty.dev" rel="nofollow">Eleventy</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>. Website developed by <a href="https://adamdjbrett.com" rel="noopener">Adam DJ Brett</a>.</div>

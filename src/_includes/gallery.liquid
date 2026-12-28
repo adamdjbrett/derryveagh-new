@@ -1,0 +1,7 @@
+<figure class="{% if gallery.size == 2 %}half{% elsif gallery.size >= 3 %}third{% endif %}">
+{%- for img in gallery -%}
+{%- if img.url -%}<a href="{{ img.url }}"{% if img.title %} title="{{ img.title | escape }}"{% elsif img.alt == nil %} aria-label="Image {{ forloop.index }}"{% endif %}>{% thumb img.url, img.image_path, img.alt, site.thumb_letterbox %}</a>
+{%- else -%}<img src="{{ img.image_path }}" alt="{{ img.alt | escape }}">{%- endif -%}
+{%- endfor -%}
+{%- if include.caption -%}<figcaption>{{ include.caption | markdownify }}</figcaption>{%- endif -%}
+</figure>

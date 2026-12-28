@@ -1,0 +1,8 @@
+---
+layout: archive
+---
+{{ content }}
+{% assign group = collections.by_categories | where: "name", taxonomy | first %}
+<div class="entries-{{ entries_layout }}">
+  {% for post in group.items %}{% include archive-single type=entries_layout %}{% endfor %}
+</div>

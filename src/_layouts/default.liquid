@@ -1,0 +1,30 @@
+{%- assign entry = collections.all | where: "url", page.url | first -%}
+{%- assign record = entry | record: site, authors -%}
+<!doctype html>
+<html lang="{{ site.locale | slice: 0, 2 }}" prefix="dc: http://purl.org/dc/elements/1.1/ zotero: http://www.zotero.org/namespaces/export#">
+  <head>
+    {% include head %}
+  </head>
+  <body class="layout--{{ layout }}{% if classes %} {{ classes | join: " " }}{% endif %}">
+    <nav class="skip-links" aria-label="Skip links">
+      <h2 class="screen-reader-text">Skip links</h2>
+      <ul>
+        <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+        <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+        <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+      </ul>
+    </nav>
+    {% include masthead %}
+    <div class="initial-content">
+      {{ content }}
+    </div>
+    <div class="search-content">
+      <div class="search-content__inner-wrap" id="search"></div>
+    </div>
+    <div id="footer" class="page__footer">
+      <footer>
+        {% include footer %}
+      </footer>
+    </div>
+  </body>
+</html>

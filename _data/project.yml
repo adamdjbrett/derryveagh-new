@@ -1,0 +1,34 @@
+# Facts shared by all four Then & Now sites (keep identical in each repository).
+organization:
+  "@id": https://indigenousvalues.org/#organization
+  "@type": Organization
+  name: Indigenous Values Initiative
+  url: https://indigenousvalues.org/
+  description: The Indigenous Values Initiative is dedicated to articulating, disseminating and promoting values expressed by the leadership of the Onondaga Nation, the Central Fire of the Haudenosaunee Confederacy.
+  sameAs:
+    - https://twitter.com/indigenousVI
+    - https://www.instagram.com/indigenousvalues/
+    - https://facebook.com/indigenousvalues
+    - https://youtube.com/c/IndigenousValuesInitiative
+creator:
+  "@id": https://sullivanclinton.com/bio/#person
+  "@type": Person
+  name: Robert Spiegelman
+  alternateName: Bob Spiegelman
+  honorificPrefix: Dr.
+  url: https://sullivanclinton.com/bio/
+  description: Sociologist, multimedia artist and writer; creator of the Then and Now web trilogy on dispossession.
+  jobTitle: Sociologist, multimedia artist and writer
+  alumniOf:
+    - { "@type": CollegeOrUniversity, name: City University of New York }
+    - { "@type": CollegeOrUniversity, name: University of Michigan }
+    - { "@type": CollegeOrUniversity, name: Queens College }
+umbrella:
+  "@id": https://thenandnow.us/#project
+  "@type": ResearchProject
+  name: Then and Now
+  url: https://thenandnow.us/
+sites:
+  - { name: Sullivan-Clinton Campaign, url: "https://sullivanclinton.com/" }
+  - { name: Derryveagh Evictions, url: "https://derryveagh.com/" }
+  - { name: Staked Plains, url: "https://stakedplains.com/" }

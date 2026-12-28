@@ -1,0 +1,14 @@
+{% if header.overlay_image %}
+  <section class="page__hero--overlay" aria-labelledby="page-title">
+    {% assign sizes = header.overlay_sizes | default: "(max-width: 48em) 45rem, 100vw" %}
+    {% picture header.overlay_image, "", sizes, true %}
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">{{ title | default: site.title | markdownify }}</h1>
+      {% if excerpt %}<p class="page__lead">{{ excerpt | markdownify }}</p>{% endif %}
+      {% for action in header.actions %}<p><a href="{{ action.url }}" class="btn btn--light-outline btn--large">{{ action.label }}</a></p>{% endfor %}
+    </div>
+    {% if header.caption %}<span class="page__hero-caption">{{ header.caption | markdownify }}</span>{% endif %}
+  </section>
+{% elsif header.image %}
+  <section class="page__hero" aria-label="Banner"><img src="{{ header.image }}" alt="{{ title | text | escape }}" class="page__hero-image"></section>
+{% endif %}

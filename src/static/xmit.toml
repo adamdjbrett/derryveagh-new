@@ -1,0 +1,52 @@
+404 = "404.html"
+
+[[headers]]
+name = "referrer-policy"
+value = "strict-origin-when-cross-origin"
+
+[[headers]]
+name = "content-type"
+value = "application/atom+xml; charset=utf-8"
+on = '^/feed\.xml$'
+
+[[headers]]
+name = "content-type"
+value = "application/rss+xml; charset=utf-8"
+on = '^/feed\.rss$'
+
+[[headers]]
+name = "content-type"
+value = "application/feed+json; charset=utf-8"
+on = '^/feed\.json$'
+
+# The four Then and Now sites (and anyone else) may fetch pages, feeds and media.
+[[headers]]
+name = "access-control-allow-origin"
+value = "*"
+
+# One cache-control rule per path: the patterns do not overlap.
+[[headers]]
+name = "cache-control"
+value = "public, max-age=0, must-revalidate"
+on = '(?:/[^/.]*|\.(?:html|php)|/(?:sw|main)\.js)$'
+
+[[headers]]
+name = "cache-control"
+value = "public, max-age=31536000, immutable"
+on = '^/img/'
+
+[[headers]]
+name = "cache-control"
+value = "public, max-age=14400"
+on = '\.(?:css|xml|rss|json|txt|swf)$'
+
+[[headers]]
+name = "cache-control"
+value = "public, max-age=2592000"
+on = '^/(?:images|media|icons|ruffle-player|mapset|videos|pdfs)/.*\.(?:webp|avif|png|jpe?g|gif|svg|ico|wasm|js|mp4|pdf)$'
+
+# The editor is Pages CMS, set up in .pages.yml.
+[[redirects]]
+from = '^/admin(?:/.*)?$'
+to = "https://app.pagescms.org/adamdjbrett/derryveagh-new/master/collection/posts"
+permanent = false

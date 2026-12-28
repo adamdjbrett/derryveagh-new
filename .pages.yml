@@ -1,0 +1,104 @@
+# Pages CMS: https://pagescms.org/docs/configuration/
+# Bodies are edited as Markdown source, because many contain Liquid tags and HTML.
+
+settings:
+  content:
+    merge: true # keep front matter that is not listed below, such as redirect_from and header
+
+media:
+  - name: images
+    label: Images
+    input: src/static/images
+    output: /images
+    categories: [image]
+    rename: safe
+
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: src/_posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    subfolders: false
+    exclude: [_posts.11tydata.js]
+    view: { fields: [title, date], primary: title }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, description: 'If empty, the date in the file name is used' }
+      - { name: author, label: Author, type: string, description: 'Leave empty for Robert Spiegelman' }
+      - { name: categories, label: Categories, type: string, list: true, required: true, description: 'These form the page address. Changing them on a published page can break its links.' }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: body, label: Body, type: code, options: { format: markdown } }
+
+  - name: texts
+    label: Texts
+    type: collection
+    path: src/_posts/texts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view: { fields: [title, date], primary: title }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, description: 'If empty, the date in the file name is used' }
+      - { name: author, label: Author, type: string, description: 'Leave empty for Robert Spiegelman' }
+      - { name: categories, label: Categories, type: string, list: true, required: true, description: 'These form the page address. Changing them on a published page can break its links.' }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: body, label: Body, type: code, options: { format: markdown } }
+
+  - name: maps
+    label: Maps
+    type: collection
+    path: src/_posts/maps
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view: { fields: [title, date], primary: title }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, description: 'If empty, the date in the file name is used' }
+      - { name: author, label: Author, type: string, description: 'Leave empty for Robert Spiegelman' }
+      - { name: categories, label: Categories, type: string, list: true, required: true, description: 'These form the page address. Changing them on a published page can break its links.' }
+      - { name: tags, label: Tags, type: string, list: true }
+      - name: gallery
+        label: Gallery images
+        type: object
+        list: true
+        fields:
+          - { name: url, label: Full image, type: string }
+          - { name: image_path, label: Thumbnail, type: string }
+          - { name: alt, label: Alt text, type: string }
+          - { name: title, label: Caption, type: string }
+      - { name: body, label: Body, type: code, options: { format: markdown } }
+
+  - name: galleries
+    label: Galleries
+    type: collection
+    path: src/_posts/galleries
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view: { fields: [title, date], primary: title }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, description: 'If empty, the date in the file name is used' }
+      - { name: author, label: Author, type: string, description: 'Leave empty for Robert Spiegelman' }
+      - { name: categories, label: Categories, type: string, list: true, required: true, description: 'These form the page address. Changing them on a published page can break its links.' }
+      - { name: tags, label: Tags, type: string, list: true }
+      - name: gallery
+        label: Gallery images
+        type: object
+        list: true
+        fields:
+          - { name: url, label: Full image, type: string }
+          - { name: image_path, label: Thumbnail, type: string }
+          - { name: alt, label: Alt text, type: string }
+          - { name: title, label: Caption, type: string }
+      - { name: body, label: Body, type: code, options: { format: markdown } }
+
+  - name: pages
+    label: Pages
+    type: collection
+    path: src/_pages
+    filename: '{primary}.md'
+    exclude: [_pages.json]
+    view: { fields: [title, permalink], primary: title }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: excerpt, label: Excerpt, type: text }
+      - { name: permalink, label: Address, type: string, required: true, description: 'For example /about/. Changing it breaks existing links.' }
+      - { name: body, label: Body, type: code, options: { format: markdown } }

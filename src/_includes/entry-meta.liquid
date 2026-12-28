@@ -1,0 +1,4 @@
+<link class="u-url" itemprop="url" href="{{ record.url }}">
+<meta class="p-name" itemprop="headline" content="{{ record.title | escape }}">
+{% if record.description != "" %}<meta itemprop="description" content="{{ record.description | escape }}">{% endif %}
+{% if record.post %}<meta class="dt-published" itemprop="datePublished" content="{{ page.date | iso }}">{% endif %}

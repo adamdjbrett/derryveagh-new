@@ -1,0 +1,9 @@
+<div class="feature__wrapper">
+{%- for f in feature_row -%}
+<div class="feature__item"><div class="archive__item">
+<div class="archive__item-teaser"><a href="{{ f.url }}" aria-label="{{ f.title }}">{% picture f.image_path, f.alt, "(min-width: 37.5em) 33vw, 100vw" %}</a></div>
+<div class="archive__item-body"><h2 class="archive__item-title">{{ f.title }}</h2>
+<p><a href="{{ f.url }}" class="btn {{ f.btn_class }}">{{ f.btn_label }}<span class="visually-hidden">: {{ f.title }}</span></a></p></div>
+</div></div>
+{%- endfor -%}
+</div>
